@@ -1,6 +1,10 @@
+// Angela Orcera Ruiz - 1º de DAW
+
 import java.util.Scanner;
 
 public class Ejercicio2 {
+
+    // Convierto cada cifra del número a su nombre y las separo con comas.
     public String convierteEnPalabras(int n) {
         String[] palabras = {
             "cero", "uno", "dos", "tres", "cuatro",
@@ -10,10 +14,12 @@ public class Ejercicio2 {
         String cifras = Integer.toString(n);
         String resultado = "";
 
+        // Busco la palabra que corresponde a cada cifra.
         for (int i = 0; i < cifras.length(); i++) {
             int cifra = Integer.parseInt(cifras.substring(i, i + 1));
             resultado = resultado + palabras[cifra];
 
+            // Solo añado la coma cuando quedan más cifras.
             if (i < cifras.length() - 1) {
                 resultado = resultado + ", ";
             }
@@ -22,6 +28,7 @@ public class Ejercicio2 {
         return resultado;
     }
 
+    // Leo el número, uso el método y muestro el resultado.
     public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
         int n = entrada.nextInt();
